@@ -3,7 +3,7 @@ import monkey from 'vite-plugin-monkey'
 import { defineConfig } from 'vite-plus'
 import pkg from './package.json' with { type: 'json' }
 
-// https://vitejs.dev/config/
+// https://viteplus.dev/config/
 export default defineConfig({
   resolve: {
     alias: {

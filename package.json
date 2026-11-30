@@ -12,8 +12,8 @@
     "fmt": "vp fmt"
   },
   "devDependencies": {
-    "@types/node": "^20.19.41",
-    "typescript": "^5.9.3",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
     "vite-plugin-monkey": "^8.1.1",
     "vite-plus": "^1.8.0"
