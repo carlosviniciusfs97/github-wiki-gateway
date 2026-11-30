@@ -1,9 +1,19 @@
-import { JUMPER_CONTAINER_ID, INJECTION_SELECTOR } from '@/constants'
-import { buildDeepWikiUrl, buildCodeWikiUrl, buildZReadUrl } from './url-builder'
-import deepWikiIconUrl from '@/assets/deep-wiki.svg'
 import codeWikiIconUrl from '@/assets/code-wiki.svg'
-import zreadIconUrl from '@/assets/zread.svg'
+import context7IconDarkUrl from '@/assets/context7-dark.svg'
+import context7IconUrl from '@/assets/context7.svg'
+import deepWikiIconUrl from '@/assets/deep-wiki.svg'
+import gitMcpIconDarkUrl from '@/assets/gitmcp-dark.svg'
+import gitMcpIconUrl from '@/assets/gitmcp.svg'
 import zreadIconDarkUrl from '@/assets/zread-dark.svg'
+import zreadIconUrl from '@/assets/zread.svg'
+import { INJECTION_SELECTOR, JUMPER_CONTAINER_ID } from '@/constants'
+import {
+  buildCodeWikiUrl,
+  buildContext7Url,
+  buildDeepWikiUrl,
+  buildGitMcpUrl,
+  buildZReadUrl,
+} from './url-builder'
 
 const isDarkMode = (): boolean => {
   const html = document.documentElement
@@ -19,6 +29,8 @@ const isDarkMode = (): boolean => {
 }
 
 const getZreadIcon = () => (isDarkMode() ? zreadIconDarkUrl : zreadIconUrl)
+const getContext7Icon = () => (isDarkMode() ? context7IconDarkUrl : context7IconUrl)
+const getGitMcpIcon = () => (isDarkMode() ? gitMcpIconDarkUrl : gitMcpIconUrl)
 
 const createButtonsContainer = (): HTMLDivElement => {
   const container = document.createElement('div')
@@ -32,17 +44,14 @@ const createLink = (url: string, text: string, iconUrl: string): HTMLAnchorEleme
   link.target = '_blank'
   link.classList.add('Link', 'Link--muted')
 
-  // 设置 inline-flex
   link.style.display = 'inline-flex'
   link.style.alignItems = 'center'
-  // 图标和文字间距
   link.style.gap = '8px'
 
   const img = document.createElement('img')
   img.src = iconUrl
   img.style.width = '16px'
   img.style.height = '16px'
-  // 避免 inline 图片带来的基线偏差
   img.style.display = 'block'
 
   link.appendChild(img)
@@ -62,11 +71,15 @@ export const addButtons = () => {
   const deepwikiUrl = buildDeepWikiUrl(urlx.pathname)
   const codewikiUrl = buildCodeWikiUrl(urlx.hostname, urlx.pathname)
   const zreadUrl = buildZReadUrl(urlx.pathname)
+  const context7Url = buildContext7Url(urlx.pathname)
+  const gitmcpUrl = buildGitMcpUrl(urlx.pathname)
 
   const buttonsContainer = createButtonsContainer()
   const deepwikiLink = createLink(deepwikiUrl, 'DeepWiki', deepWikiIconUrl)
   const codewikiLink = createLink(codewikiUrl, 'CodeWiki', codeWikiIconUrl)
   const zreadLink = createLink(zreadUrl, 'Zread', getZreadIcon())
+  const context7Link = createLink(context7Url, 'Context7', getContext7Icon())
+  const gitmcpLink = createLink(gitmcpUrl, 'GitMCP', getGitMcpIcon())
 
   const deepwikiDiv = document.createElement('div')
   deepwikiDiv.classList.add('mt-2')
@@ -80,9 +93,19 @@ export const addButtons = () => {
   zreadDiv.classList.add('mt-2')
   zreadDiv.appendChild(zreadLink)
 
+  const context7Div = document.createElement('div')
+  context7Div.classList.add('mt-2')
+  context7Div.appendChild(context7Link)
+
+  const gitmcpDiv = document.createElement('div')
+  gitmcpDiv.classList.add('mt-2')
+  gitmcpDiv.appendChild(gitmcpLink)
+
   buttonsContainer.appendChild(deepwikiDiv)
   buttonsContainer.appendChild(codewikiDiv)
   buttonsContainer.appendChild(zreadDiv)
+  buttonsContainer.appendChild(context7Div)
+  buttonsContainer.appendChild(gitmcpDiv)
 
   targetElement.insertAdjacentElement('afterend', buttonsContainer)
 }

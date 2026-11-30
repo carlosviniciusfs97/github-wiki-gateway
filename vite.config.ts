@@ -1,8 +1,8 @@
+import { fileURLToPath, URL } from 'node:url'
+import AutoImport from 'unplugin-auto-import/vite'
 import { defineConfig } from 'vite'
 import monkey, { util } from 'vite-plugin-monkey'
-import AutoImport from 'unplugin-auto-import/vite'
 import pkg from './package.json'
-import { fileURLToPath, URL } from 'node:url'
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -18,20 +18,14 @@ export default defineConfig({
     monkey({
       entry: 'src/main.ts',
       userscript: {
-        name: {
-          '': 'github-codewiki-jumper',
-          'zh-CN': 'GitHub 代码百科跳转助手',
-        },
-        namespace: 'https://github.com/qixing-jk/github-codewiki-jumper',
+        name: 'github-wiki-gateway',
+        namespace: 'https://github.com/carlosviniciusfs97/github-wiki-gateway',
         version: pkg.version,
-        description: {
-          '': 'One click jump from GitHub to CodeWiki, DeepWiki and Zread',
-          'zh-CN': '一键从 GitHub仓库 跳转到 CodeWiki, DeepWiki 和 Zread',
-        },
+        description: 'One click jump from GitHub to DeepWiki, CodeWiki, Zread, Context7 and GitMCP',
         match: ['*://github.com/*'],
-        author: 'qixing-jk',
-        updateURL: `https://raw.githubusercontent.com/qixing-jk/github-codewiki-jumper/main/dist/${pkg.name}.user.js`,
-        downloadURL: `https://raw.githubusercontent.com/qixing-jk/github-codewiki-jumper/main/dist/${pkg.name}.user.js`,
+        author: 'carlosviniciusfs97',
+        updateURL: `https://raw.githubusercontent.com/carlosviniciusfs97/github-wiki-gateway/main/dist/${pkg.name}.user.js`,
+        downloadURL: `https://raw.githubusercontent.com/carlosviniciusfs97/github-wiki-gateway/main/dist/${pkg.name}.user.js`,
       },
       build: {
         fileName: `${pkg.name}.user.js`,
