@@ -17,3 +17,11 @@ export const buildContext7Url = (pathname: string): string => {
 export const buildGitMcpUrl = (pathname: string): string => {
   return `https://gitmcp.io${pathname}`
 }
+
+export const buildCodeflowUrl = (hostname: string, pathname: string): string => {
+  return `https://pr.new/${hostname}${pathname}`
+}
+
+export const buildGitHub1sUrl = (pathname: string): string => {
+  return `https://github1s.com${pathname}`
+}

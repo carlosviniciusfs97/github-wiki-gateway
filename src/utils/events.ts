@@ -5,15 +5,15 @@ const handleNavigation = () => {
 }
 
 export const setupNavigationListeners = () => {
-  const originalPushState = history.pushState
+  const originalPushState = history.pushState.bind(history)
   history.pushState = function (...args) {
-    originalPushState.apply(this, args)
+    originalPushState(...args)
     handleNavigation()
   }
 
-  const originalReplaceState = history.replaceState
+  const originalReplaceState = history.replaceState.bind(history)
   history.replaceState = function (...args) {
-    originalReplaceState.apply(this, args)
+    originalReplaceState(...args)
     handleNavigation()
   }
 

@@ -1,22 +1,27 @@
 {
   "name": "github-wiki-gateway",
-  "private": true,
   "version": "2.0.0",
+  "private": true,
   "type": "module",
   "scripts": {
-    "preinstall": "npx only-allow pnpm",
-    "dev": "vite",
-    "build": "tsc && vite build",
-    "preview": "vite preview",
-    "prettier": "prettier --write ."
+    "dev": "vp dev",
+    "build": "vp build",
+    "preview": "vp preview",
+    "check": "vp check",
+    "lint": "vp lint",
+    "fmt": "vp fmt"
   },
   "devDependencies": {
     "@types/node": "^20.19.41",
-    "prettier": "3.6.2",
     "typescript": "^5.9.3",
-    "unplugin-auto-import": "^0.17.8",
-    "vite": "^5.4.21",
-    "vite-plugin-monkey": "^3.5.2"
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
+    "vite-plugin-monkey": "^8.1.1",
+    "vite-plus": "^1.8.0"
   },
-  "packageManager": "pnpm@11.1.2"
+  "packageManager": "pnpm@11.1.2",
+  "pnpm": {
+    "overrides": {
+      "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
+    }
+  }
 }

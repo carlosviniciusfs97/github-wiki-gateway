@@ -26,16 +26,22 @@ jobs:
           # this is a built-in strategy in release-please, see "Action Inputs"
           # for more options
           release-type: node
-      - name: Setup pnpm
+      - name: Setup Vite+
         if: ${{ steps.release.outputs.release_created }}
-        uses: pnpm/action-setup@v4
+        uses: voidzero-dev/setup-vp@v1.22.0
         with:
-          run_install: true
+          node-version: 'lts'
+          cache: true
 
-      - name: Build dist
+      - name: Install dependencies
+        if: ${{ steps.release.outputs.release_created }}
+        run: vp install --frozen-lockfile
+
+      - name: Check and build dist
         if: ${{ steps.release.outputs.release_created }}
         run: |
-          pnpm run build
+          vp check
+          vp build
 
       - name: Commit dist to release PR
         if: ${{ steps.release.outputs.release_created }}
