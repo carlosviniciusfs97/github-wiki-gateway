@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         github-wiki-gateway
 // @namespace    https://github.com/carlosviniciusfs97/github-wiki-gateway
-// @version      2.0.0
+// @version      2.1.0
 // @author       carlosviniciusfs97
 // @description  One click jump from GitHub to DeepWiki, CodeWiki, Zread, Context7, GitMCP, Codeflow and GitHub1s
 // @downloadURL  https://raw.githubusercontent.com/carlosviniciusfs97/github-wiki-gateway/main/dist/github-wiki-gateway.user.js
@@ -23,7 +23,8 @@
 	var zread_dark_default = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20aria-hidden='true'%20viewBox='0%200%2032%2032'%20version='1.1'%20width='24'%20height='24'%20data-view-component='true'%3e%3cpath%20d='M9.91922%203.2002H4.47922C3.77229%203.2002%203.19922%203.77327%203.19922%204.4802V9.9202C3.19922%2010.6271%203.77229%2011.2002%204.47922%2011.2002H9.91922C10.6261%2011.2002%2011.1992%2010.6271%2011.1992%209.9202V4.4802C11.1992%203.77327%2010.6261%203.2002%209.91922%203.2002Z'%20fill='%23b8b8b8'%3e%3c/path%3e%3cpath%20d='M9.91922%2020.7998H4.47922C3.77229%2020.7998%203.19922%2021.3729%203.19922%2022.0798V27.5198C3.19922%2028.2267%203.77229%2028.7998%204.47922%2028.7998H9.91922C10.6261%2028.7998%2011.1992%2028.2267%2011.1992%2027.5198V22.0798C11.1992%2021.3729%2010.6261%2020.7998%209.91922%2020.7998Z'%20fill='%23b8b8b8'%3e%3c/path%3e%3cpath%20d='M27.5208%203.2002H22.0808C21.3739%203.2002%2020.8008%203.77327%2020.8008%204.4802V9.9202C20.8008%2010.6271%2021.3739%2011.2002%2022.0808%2011.2002H27.5208C28.2277%2011.2002%2028.8008%2010.6271%2028.8008%209.9202V4.4802C28.8008%203.77327%2028.2277%203.2002%2027.5208%203.2002Z'%20fill='%23b8b8b8'%3e%3c/path%3e%3cpath%20d='M8%2024L24%208L8%2024Z'%20fill='%23b8b8b8'%3e%3c/path%3e%3cpath%20d='M8%2024L24%208'%20stroke='%23b8b8b8'%20stroke-width='2'%20stroke-linecap='round'%3e%3c/path%3e%3c/svg%3e";
 	var zread_default = "data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20aria-hidden='true'%20viewBox='0%200%2032%2032'%20version='1.1'%20width='24'%20height='24'%20data-view-component='true'%3e%3cpath%20d='M9.91922%203.2002H4.47922C3.77229%203.2002%203.19922%203.77327%203.19922%204.4802V9.9202C3.19922%2010.6271%203.77229%2011.2002%204.47922%2011.2002H9.91922C10.6261%2011.2002%2011.1992%2010.6271%2011.1992%209.9202V4.4802C11.1992%203.77327%2010.6261%203.2002%209.91922%203.2002Z'%20fill='%23000000'%3e%3c/path%3e%3cpath%20d='M9.91922%2020.7998H4.47922C3.77229%2020.7998%203.19922%2021.3729%203.19922%2022.0798V27.5198C3.19922%2028.2267%203.77229%2028.7998%204.47922%2028.7998H9.91922C10.6261%2028.7998%2011.1992%2028.2267%2011.1992%2027.5198V22.0798C11.1992%2021.3729%2010.6261%2020.7998%209.91922%2020.7998Z'%20fill='%23000000'%3e%3c/path%3e%3cpath%20d='M27.5208%203.2002H22.0808C21.3739%203.2002%2020.8008%203.77327%2020.8008%204.4802V9.9202C20.8008%2010.6271%2021.3739%2011.2002%2022.0808%2011.2002H27.5208C28.2277%2011.2002%2028.8008%2010.6271%2028.8008%209.9202V4.4802C28.8008%203.77327%2028.2277%203.2002%2027.5208%203.2002Z'%20fill='%23000000'%3e%3c/path%3e%3cpath%20d='M8%2024L24%208L8%2024Z'%20fill='%23000000'%3e%3c/path%3e%3cpath%20d='M8%2024L24%208'%20stroke='%23000000'%20stroke-width='2'%20stroke-linecap='round'%3e%3c/path%3e%3c/svg%3e";
 	var JUMPER_CONTAINER_ID = "jumper-buttons-container";
-	var INJECTION_SELECTOR = ".about-margin .BorderGrid-cell .hide-sm.hide-md";
+	var JUMPER_STYLE_ID = "github-wiki-gateway-styles";
+	var HEADER_ACTIONS_SELECTOR = "ul[data-testid=\"repo-header-actions\"], ul.pagehead-actions";
 	var buildDeepWikiUrl = (pathname) => {
 		return `https://deepwiki.com${pathname}`;
 	};
@@ -45,105 +46,346 @@
 	var buildGitHub1sUrl = (pathname) => {
 		return `https://github1s.com${pathname}`;
 	};
+	var SVG_NS = "http://www.w3.org/2000/svg";
+	var CARET_DOWN_PATH = "m4.427 7.427 3.396 3.396a.25.25 0 0 0 .354 0l3.396-3.396A.25.25 0 0 0 11.396 7H4.604a.25.25 0 0 0-.177.427Z";
+	var listenersBound = false;
+	var normalizeRepositoryName = (value) => {
+		const parts = value?.trim().split("/").map((part) => part.trim());
+		if (!parts || parts.length !== 2 || parts.some((part) => !part)) return null;
+		return parts.join("/");
+	};
+	var getRepositoryName = () => {
+		return normalizeRepositoryName(document.querySelector("meta[name=\"octolytics-dimension-repository_nwo\"]")?.getAttribute("content"));
+	};
 	var isDarkMode = () => {
-		const html = document.documentElement;
-		if (html?.getAttribute("data-color-mode") === "dark") return true;
-		if (html?.classList.contains("dark") || html?.classList.contains("color-mode-dark")) return true;
-		return !!(window.matchMedia?.("(prefers-color-scheme: dark)"))?.matches;
+		const colorMode = document.documentElement.getAttribute("data-color-mode");
+		if (colorMode === "dark") return true;
+		if (colorMode === "light") return false;
+		return getComputedStyle(document.documentElement).colorScheme === "dark" || Boolean(window.matchMedia?.("(prefers-color-scheme: dark)").matches);
 	};
 	var getZreadIcon = () => isDarkMode() ? zread_dark_default : zread_default;
 	var getContext7Icon = () => isDarkMode() ? context7_dark_default : context7_default;
 	var getGitMcpIcon = () => isDarkMode() ? gitmcp_dark_default : gitmcp_default;
 	var getGitHub1sIcon = () => isDarkMode() ? github1s_dark_default : github1s_default;
-	var createButtonsContainer = () => {
-		const container = document.createElement("div");
-		container.id = JUMPER_CONTAINER_ID;
-		return container;
+	var ensureStyles = () => {
+		if (document.getElementById("github-wiki-gateway-styles")) return;
+		const style = document.createElement("style");
+		style.id = JUMPER_STYLE_ID;
+		style.textContent = `
+#${JUMPER_CONTAINER_ID} {
+  position: relative;
+  list-style: none;
+}
+
+#${JUMPER_CONTAINER_ID} .gwg-trigger {
+  height: 28px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
+  cursor: pointer;
+  white-space: nowrap;
+  color: var(--button-default-fgColor-rest, var(--fgColor-default, #1f2328));
+  background-color: var(--button-default-bgColor-rest, var(--bgColor-muted, #f6f8fa));
+  border: 1px solid var(--button-default-borderColor-rest, var(--borderColor-default, #d1d9e0));
+  box-shadow: var(--button-default-shadow-resting, 0 1px 0 rgba(31, 35, 40, 0.04));
+}
+
+#${JUMPER_CONTAINER_ID} .gwg-trigger:hover {
+  background-color: var(--button-default-bgColor-hover, var(--bgColor-neutral-muted, #eff2f5));
+}
+
+#${JUMPER_CONTAINER_ID} .gwg-trigger[aria-expanded="true"] {
+  background-color: var(--button-default-bgColor-active, var(--bgColor-neutral-muted, #e6eaef));
+}
+
+#${JUMPER_CONTAINER_ID} .gwg-trigger:focus-visible {
+  outline: 2px solid var(--focus-outlineColor, #0969da);
+  outline-offset: -1px;
+}
+
+#${JUMPER_CONTAINER_ID} .gwg-trigger-icon {
+  color: var(--fgColor-muted, #59636e);
+  flex-shrink: 0;
+}
+
+#${JUMPER_CONTAINER_ID} .gwg-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 1000;
+  width: 300px;
+  max-width: calc(100vw - 24px);
+  padding: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: var(--overlay-bgColor, var(--bgColor-default, #ffffff));
+  border: 1px solid var(--overlay-borderColor, var(--borderColor-default, #d1d9e0));
+  box-shadow: var(--shadow-floating-small, 0 8px 24px rgba(140, 149, 159, 0.2));
+}
+
+#${JUMPER_CONTAINER_ID} .gwg-menu[hidden] {
+  display: none;
+}
+
+#${JUMPER_CONTAINER_ID} .gwg-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px;
+  color: var(--fgColor-default, #1f2328);
+  text-decoration: none;
+}
+
+#${JUMPER_CONTAINER_ID} .gwg-item + .gwg-item {
+  border-top: 1px solid var(--borderColor-muted, rgba(209, 217, 224, 0.7));
+}
+
+#${JUMPER_CONTAINER_ID} .gwg-item:hover,
+#${JUMPER_CONTAINER_ID} .gwg-item:focus-visible {
+  background-color: var(--control-transparent-bgColor-hover, rgba(128, 128, 128, 0.12));
+  text-decoration: none;
+}
+
+#${JUMPER_CONTAINER_ID} .gwg-item-icon {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  display: block;
+}
+
+#${JUMPER_CONTAINER_ID} .gwg-item-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+#${JUMPER_CONTAINER_ID} .gwg-item-title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--fgColor-default, #1f2328);
+}
+
+#${JUMPER_CONTAINER_ID} .gwg-item-description {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: var(--fgColor-muted, #59636e);
+  white-space: normal;
+}
+`;
+		document.head.appendChild(style);
 	};
-	var createLink = (url, text, iconUrl) => {
+	var createCompassIcon = (size) => {
+		const svg = document.createElementNS(SVG_NS, "svg");
+		svg.setAttribute("aria-hidden", "true");
+		svg.setAttribute("viewBox", "0 0 16 16");
+		svg.setAttribute("width", String(size));
+		svg.setAttribute("height", String(size));
+		svg.classList.add("gwg-trigger-icon");
+		const circle = document.createElementNS(SVG_NS, "circle");
+		circle.setAttribute("cx", "8");
+		circle.setAttribute("cy", "8");
+		circle.setAttribute("r", "6.25");
+		circle.setAttribute("fill", "none");
+		circle.setAttribute("stroke", "currentColor");
+		circle.setAttribute("stroke-width", "1.5");
+		const polygon = document.createElementNS(SVG_NS, "polygon");
+		polygon.setAttribute("points", "10.75,5.25 6.8,6.8 5.25,10.75 9.2,9.2");
+		polygon.setAttribute("fill", "currentColor");
+		svg.appendChild(circle);
+		svg.appendChild(polygon);
+		return svg;
+	};
+	var createCaretIcon = (size) => {
+		const svg = document.createElementNS(SVG_NS, "svg");
+		svg.setAttribute("aria-hidden", "true");
+		svg.setAttribute("viewBox", "0 0 16 16");
+		svg.setAttribute("width", String(size));
+		svg.setAttribute("height", String(size));
+		svg.setAttribute("fill", "currentColor");
+		svg.classList.add("gwg-trigger-icon");
+		const path = document.createElementNS(SVG_NS, "path");
+		path.setAttribute("d", CARET_DOWN_PATH);
+		svg.appendChild(path);
+		return svg;
+	};
+	var closeMenu = (container, restoreFocus = false) => {
+		if (!container) return false;
+		const menu = container.querySelector(".gwg-menu");
+		const trigger = container.querySelector(".gwg-trigger");
+		if (!menu || menu.hidden) return false;
+		menu.hidden = true;
+		trigger?.setAttribute("aria-expanded", "false");
+		if (restoreFocus) trigger?.focus();
+		return true;
+	};
+	var ensureDropdownListeners = () => {
+		if (listenersBound) return;
+		document.addEventListener("click", (event) => {
+			const container = document.getElementById(JUMPER_CONTAINER_ID);
+			if (!container) return;
+			if (event.target instanceof Node && container.contains(event.target)) return;
+			closeMenu(container);
+		});
+		document.addEventListener("keydown", (event) => {
+			if (event.key !== "Escape") return;
+			closeMenu(document.getElementById(JUMPER_CONTAINER_ID), true);
+		});
+		listenersBound = true;
+	};
+	var createLink = (url, text, description, iconUrl, onSelect) => {
 		const link = document.createElement("a");
 		link.href = url;
 		link.target = "_blank";
 		link.rel = "noopener noreferrer";
-		link.classList.add("Link", "Link--muted");
-		link.style.display = "inline-flex";
-		link.style.alignItems = "center";
-		link.style.gap = "8px";
+		link.setAttribute("role", "menuitem");
+		link.classList.add("gwg-item");
 		const img = document.createElement("img");
 		img.src = iconUrl;
-		img.style.width = "16px";
-		img.style.height = "16px";
-		img.style.display = "block";
+		img.alt = "";
+		img.classList.add("gwg-item-icon");
+		const content = document.createElement("span");
+		content.classList.add("gwg-item-content");
+		const title = document.createElement("span");
+		title.classList.add("gwg-item-title");
+		title.textContent = text;
+		const desc = document.createElement("span");
+		desc.classList.add("gwg-item-description");
+		desc.textContent = description;
+		content.appendChild(title);
+		content.appendChild(desc);
 		link.appendChild(img);
-		link.appendChild(document.createTextNode(text));
+		link.appendChild(content);
+		link.addEventListener("click", onSelect);
 		return link;
 	};
 	var addButtons = () => {
-		const targetElement = document.querySelector(INJECTION_SELECTOR);
-		if (!targetElement || document.getElementById("jumper-buttons-container")) return;
-		const { hostname, pathname } = new URL(window.location.href);
+		const repositoryName = getRepositoryName();
+		const existing = document.getElementById(JUMPER_CONTAINER_ID);
+		if (!repositoryName) {
+			existing?.remove();
+			return;
+		}
+		const actionsList = document.querySelector(HEADER_ACTIONS_SELECTOR);
+		if (!actionsList) return;
+		if (existing && existing.dataset.repo === repositoryName && actionsList.contains(existing)) return;
+		existing?.remove();
+		ensureStyles();
+		ensureDropdownListeners();
+		const repositoryPath = `/${repositoryName.split("/").map(encodeURIComponent).join("/")}`;
+		const { hostname } = new URL(window.location.href);
 		const links = [
 			{
 				text: "DeepWiki",
-				url: buildDeepWikiUrl(pathname),
+				description: "AI-generated repository wiki and architecture Q&A.",
+				url: buildDeepWikiUrl(repositoryPath),
 				iconUrl: deep_wiki_default
 			},
 			{
 				text: "CodeWiki",
-				url: buildCodeWikiUrl(hostname, pathname),
+				description: "Google's AI-powered documentation and code explorer.",
+				url: buildCodeWikiUrl(hostname, repositoryPath),
 				iconUrl: code_wiki_default
 			},
 			{
 				text: "Zread",
-				url: buildZReadUrl(pathname),
+				description: "Structured AI repository guide and codebase reader.",
+				url: buildZReadUrl(repositoryPath),
 				iconUrl: getZreadIcon()
 			},
 			{
 				text: "Context7",
-				url: buildContext7Url(pathname),
+				description: "Up-to-date library documentation formatted for LLMs.",
+				url: buildContext7Url(repositoryPath),
 				iconUrl: getContext7Icon()
 			},
 			{
 				text: "GitMCP",
-				url: buildGitMcpUrl(pathname),
+				description: "Instant remote MCP server for this repository's docs and code.",
+				url: buildGitMcpUrl(repositoryPath),
 				iconUrl: getGitMcpIcon()
 			},
 			{
 				text: "Codeflow",
-				url: buildCodeflowUrl(hostname, pathname),
+				description: "Open this repository in StackBlitz's browser IDE.",
+				url: buildCodeflowUrl(hostname, repositoryPath),
 				iconUrl: codeflow_default
 			},
 			{
 				text: "GitHub1s",
-				url: buildGitHub1sUrl(pathname),
+				description: "Browse repository files in a VS Code web interface.",
+				url: buildGitHub1sUrl(repositoryPath),
 				iconUrl: getGitHub1sIcon()
 			}
 		];
-		const buttonsContainer = createButtonsContainer();
-		for (const { text, url, iconUrl } of links) {
-			const wrapper = document.createElement("div");
-			wrapper.classList.add("mt-2");
-			wrapper.appendChild(createLink(url, text, iconUrl));
-			buttonsContainer.appendChild(wrapper);
-		}
-		targetElement.insertAdjacentElement("afterend", buttonsContainer);
+		const container = document.createElement("li");
+		container.id = JUMPER_CONTAINER_ID;
+		container.setAttribute("translate", "no");
+		container.classList.add("notranslate");
+		container.dataset.repo = repositoryName;
+		const trigger = document.createElement("button");
+		trigger.type = "button";
+		trigger.classList.add("gwg-trigger");
+		trigger.setAttribute("aria-haspopup", "menu");
+		trigger.setAttribute("aria-expanded", "false");
+		trigger.setAttribute("aria-label", "Open Explore menu");
+		trigger.title = "GitHub Wiki Gateway";
+		const label = document.createElement("span");
+		label.textContent = "Explore";
+		trigger.appendChild(createCompassIcon(16));
+		trigger.appendChild(label);
+		trigger.appendChild(createCaretIcon(12));
+		const menu = document.createElement("div");
+		menu.classList.add("gwg-menu");
+		menu.setAttribute("role", "menu");
+		menu.hidden = true;
+		const handleClose = () => {
+			menu.hidden = true;
+			trigger.setAttribute("aria-expanded", "false");
+		};
+		trigger.addEventListener("click", () => {
+			const willOpen = menu.hidden;
+			menu.hidden = !willOpen;
+			trigger.setAttribute("aria-expanded", String(willOpen));
+		});
+		for (const { text, description, url, iconUrl } of links) menu.appendChild(createLink(url, text, description, iconUrl, handleClose));
+		container.appendChild(trigger);
+		container.appendChild(menu);
+		actionsList.prepend(container);
 	};
-	var handleNavigation = () => {
-		setTimeout(addButtons, 500);
+	var injectTimer;
+	var scheduleInjection = (delay = 200) => {
+		if (injectTimer) clearTimeout(injectTimer);
+		injectTimer = setTimeout(() => {
+			injectTimer = void 0;
+			addButtons();
+		}, delay);
+	};
+	var observeHeaderActions = () => {
+		new MutationObserver(() => {
+			const actionsList = document.querySelector(HEADER_ACTIONS_SELECTOR);
+			if (!actionsList) return;
+			const existing = document.getElementById(JUMPER_CONTAINER_ID);
+			if (!existing || !actionsList.contains(existing)) scheduleInjection(0);
+		}).observe(document.documentElement, {
+			childList: true,
+			subtree: true
+		});
 	};
 	var setupNavigationListeners = () => {
-		const originalPushState = history.pushState.bind(history);
-		history.pushState = function(...args) {
-			originalPushState(...args);
-			handleNavigation();
-		};
-		const originalReplaceState = history.replaceState.bind(history);
-		history.replaceState = function(...args) {
-			originalReplaceState(...args);
-			handleNavigation();
-		};
-		window.addEventListener("popstate", handleNavigation);
+		document.addEventListener("turbo:load", () => scheduleInjection());
+		document.addEventListener("turbo:render", () => scheduleInjection());
+		window.addEventListener("popstate", () => scheduleInjection());
+		observeHeaderActions();
 	};
-	addButtons();
 	setupNavigationListeners();
+	addButtons();
 })();
